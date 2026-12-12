@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Thomas Wong (@1024.thomas_) | 私人健身教練 1對1 體態評估與預約</title>
+  <title>Thomas Wong (@1024.thomas_) | 私人健身教練 1對1 體態評估與體驗</title>
   <style>
     :root {
       --bg: #0a0a0c;
@@ -61,7 +61,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -70,6 +70,7 @@
       gap: 8px;
       font-weight: 800;
       letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .dot {
@@ -94,6 +95,31 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #17171e;
+      border: 1px solid #2e2e38;
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-link {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .lang-link.active {
+      background: rgba(163, 230, 53, 0.18);
+      color: var(--lime);
     }
 
     .btn-primary {
@@ -104,11 +130,12 @@
       color: #090a07;
       font-weight: 800;
       font-size: 13px;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       border: none;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -568,12 +595,17 @@
         <span class="pt-badge">PT</span>
       </div>
       <div id="headerActions" class="nav-actions">
+        <div class="lang-switch" aria-label="語言切換">
+          <a href="index.html" class="lang-link active">中文版</a>
+          <a href="en.html" class="lang-link">英文版</a>
+        </div>
         <a href="#booking" class="btn-primary">立即預約評估</a>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- 1. 教練形象區 (Profile) -->
     <section class="card">
       <div class="hero-top">
         <div class="avatar-box">
@@ -591,7 +623,7 @@
             專注自然增肌減脂、動作力學優化與個人化週期課表設計。拒絕盲目節食與無效操練，用數據與精準發力幫你打造理想體態。
           </p>
           <div class="btn-row">
-            <a id="heroWhatsappBtn" href="https://wa.me/85266061285" target="_blank" rel="noopener" class="btn-primary">
+            <a id="heroWhatsappBtn" href="https://wa.me/85251631371" target="_blank" rel="noopener" class="btn-primary">
               WhatsApp 直接查詢
             </a>
             <a id="heroIgBtn" href="https://instagram.com/1024.thomas_" target="_blank" rel="noopener" class="btn-secondary">
@@ -617,91 +649,10 @@
       </div>
     </section>
 
-    <section id="tdee" class="card">
-      <div class="eyebrow">FREE FITNESS TOOL</div>
-      <h2>每日熱量 (TDEE) 與營養素計算</h2>
-      <p class="desc">輸入基本身體數據，即時估算你的每日消耗及建議蛋白質攝取量。</p>
-
-      <div class="grid-4">
-        <div>
-          <label for="tdeeGender">性別</label>
-          <select id="tdeeGender">
-            <option value="male">男性</option>
-            <option value="female">女性</option>
-          </select>
-        </div>
-        <div>
-          <label for="tdeeAge">年齡</label>
-          <input id="tdeeAge" type="number" value="30" min="14" max="85" />
-        </div>
-        <div>
-          <label for="tdeeHeight">身高 (cm)</label>
-          <input id="tdeeHeight" type="number" value="175" min="120" max="220" />
-        </div>
-        <div>
-          <label for="tdeeWeight">體重 (kg)</label>
-          <input id="tdeeWeight" type="number" value="72" min="30" max="200" />
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label for="tdeeActivity">每週活動量</label>
-          <select id="tdeeActivity">
-            <option value="1.2">久坐少動（辦公室工作、極少運動）</option>
-            <option value="1.375">輕度活動（每週運動 1–2 次）</option>
-            <option value="1.55" selected>中度活動（每週重訓/運動 3–5 次）</option>
-            <option value="1.725">高度活動（每週高強度訓練 6–7 次）</option>
-          </select>
-        </div>
-        <div>
-          <label for="tdeeGoal">目前體態目標</label>
-          <select id="tdeeGoal">
-            <option value="cut">科學減脂（熱量赤字 -400 kcal）</option>
-            <option value="maintain">維持體態 / 體態重組</option>
-            <option value="bulk">精準增肌（熱量盈餘 +300 kcal）</option>
-          </select>
-        </div>
-      </div>
-
-      <button type="button" onclick="calculateTDEE()" class="btn-block btn-calc">
-        計算我的每日熱量與營養目標
-      </button>
-
-      <div id="tdeeResultBox" class="result-box hidden">
-        <div class="result-head">
-          <div>
-            <div style="font-size:12px;color:#a1a1aa;">建議每日目標攝取</div>
-            <div class="result-cal"><span id="resTargetCal">0</span> <span style="font-size:12px;color:#d4d4d8;font-weight:400;">kcal / 日</span></div>
-          </div>
-          <div style="text-align:right;">
-            <div style="font-size:12px;color:#a1a1aa;">BMR / TDEE</div>
-            <div style="font-size:14px;font-weight:700;"><span id="resBmr">0</span> / <span id="resTdee">0</span> kcal</div>
-          </div>
-        </div>
-        <div class="macros">
-          <div class="macro-item">
-            <div style="font-size:12px;color:#a1a1aa;">蛋白質</div>
-            <div class="macro-val"><span id="resProtein">0</span> g</div>
-          </div>
-          <div class="macro-item">
-            <div style="font-size:12px;color:#a1a1aa;">碳水化合物</div>
-            <div class="macro-val"><span id="resCarbs">0</span> g</div>
-          </div>
-          <div class="macro-item">
-            <div style="font-size:12px;color:#a1a1aa;">優質脂肪</div>
-            <div class="macro-val"><span id="resFat">0</span> g</div>
-          </div>
-        </div>
-        <button type="button" onclick="applyTdeeToBooking()" class="btn-soft-lime">
-          帶入以上數據至下方預約評估表單 ↓
-        </button>
-      </div>
-    </section>
-
+    <!-- 2. Profile 下面直接是兩步驟體態評估與體驗預約表單 -->
     <section id="booking" class="card">
       <div class="eyebrow">1-ON-1 COACHING APPLICATION</div>
-      <h2>預約 1 對 1 體態評估與體驗課</h2>
+      <h2>預約 1 對 1 體態評估與體驗</h2>
       <p class="desc">填寫基本訓練背景，提交後可直接一鍵透過 WhatsApp 發送資料安排時間。</p>
 
       <div class="steps">
@@ -776,11 +727,94 @@
         </div>
       </div>
     </section>
+
+    <!-- 3. 預約下方才是 TDEE 與營養素計算機 -->
+    <section id="tdee" class="card">
+      <div class="eyebrow">FREE FITNESS TOOL</div>
+      <h2>每日熱量 (TDEE) 與營養素計算</h2>
+      <p class="desc">輸入基本身體數據，即時估算你的每日消耗及建議蛋白質攝取量。</p>
+
+      <div class="grid-4">
+        <div>
+          <label for="tdeeGender">性別</label>
+          <select id="tdeeGender">
+            <option value="male">男性</option>
+            <option value="female">女性</option>
+          </select>
+        </div>
+        <div>
+          <label for="tdeeAge">年齡</label>
+          <input id="tdeeAge" type="number" value="31" min="14" max="85" />
+        </div>
+        <div>
+          <label for="tdeeHeight">身高 (cm)</label>
+          <input id="tdeeHeight" type="number" value="175" min="120" max="220" />
+        </div>
+        <div>
+          <label for="tdeeWeight">體重 (kg)</label>
+          <input id="tdeeWeight" type="number" value="72" min="30" max="200" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="tdeeActivity">每週活動量</label>
+          <select id="tdeeActivity">
+            <option value="1.2">久坐少動（辦公室工作、極少運動）</option>
+            <option value="1.375">輕度活動（每週運動 1–2 次）</option>
+            <option value="1.55" selected>中度活動（每週重訓/運動 3–5 次）</option>
+            <option value="1.725">高度活動（每週高強度訓練 6–7 次）</option>
+          </select>
+        </div>
+        <div>
+          <label for="tdeeGoal">目前體態目標</label>
+          <select id="tdeeGoal">
+            <option value="cut">科學減脂（熱量赤字 -400 kcal）</option>
+            <option value="maintain">維持體態 / 體態重組</option>
+            <option value="bulk">精準增肌（熱量盈餘 +300 kcal）</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" onclick="calculateTDEE()" class="btn-block btn-calc">
+        計算我的每日熱量與營養目標
+      </button>
+
+      <div id="tdeeResultBox" class="result-box hidden">
+        <div class="result-head">
+          <div>
+            <div style="font-size:12px;color:#a1a1aa;">建議每日目標攝取</div>
+            <div class="result-cal"><span id="resTargetCal">0</span> <span style="font-size:12px;color:#d4d4d8;font-weight:400;">kcal / 日</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:#a1a1aa;">BMR / TDEE</div>
+            <div style="font-size:14px;font-weight:700;"><span id="resBmr">0</span> / <span id="resTdee">0</span> kcal</div>
+          </div>
+        </div>
+        <div class="macros">
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">蛋白質</div>
+            <div class="macro-val"><span id="resProtein">0</span> g</div>
+          </div>
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">碳水化合物</div>
+            <div class="macro-val"><span id="resCarbs">0</span> g</div>
+          </div>
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">優質脂肪</div>
+            <div class="macro-val"><span id="resFat">0</span> g</div>
+          </div>
+        </div>
+        <button type="button" onclick="applyTdeeToBooking()" class="btn-soft-lime">
+          帶入以上數據至上方預約評估表單 ↑
+        </button>
+      </div>
+    </section>
   </main>
 
   <div class="sticky-bar">
     <div class="sticky-inner">
-      <a id="stickyWhatsappBtn" href="https://wa.me/85266061285" target="_blank" rel="noopener" class="btn-primary">
+      <a id="stickyWhatsappBtn" href="https://wa.me/85251631371" target="_blank" rel="noopener" class="btn-primary">
         WhatsApp 查詢
       </a>
       <a id="stickyIgBtn" href="https://instagram.com/1024.thomas_" target="_blank" rel="noopener" class="btn-secondary">
@@ -847,7 +881,7 @@
   <script>
     const DEFAULT_CONFIG = {
       name: 'Thomas Wong',
-      whatsapp: '85266061285',
+      whatsapp: '85251631371',
       ig: '1024.thomas_',
       avatar: 'coach.jpg',
       bio: '專注自然增肌減脂、動作力學優化與個人化週期課表設計。拒絕盲目節食與無效操練，用數據與精準發力幫你打造理想體態。'
@@ -885,7 +919,7 @@
         btn.onclick = toggleAdminModal;
         actions.appendChild(btn);
 
-        const saved = localStorage.getItem('pt_coach_config_v4');
+        const saved = localStorage.getItem('pt_coach_config_v7');
         if (saved) {
           try {
             coachConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
@@ -924,7 +958,7 @@
 
     function calculateTDEE() {
       const gender = document.getElementById('tdeeGender').value;
-      const age = parseFloat(document.getElementById('tdeeAge').value) || 30;
+      const age = parseFloat(document.getElementById('tdeeAge').value) || 31;
       const height = parseFloat(document.getElementById('tdeeHeight').value) || 175;
       const weight = parseFloat(document.getElementById('tdeeWeight').value) || 72;
       const activity = parseFloat(document.getElementById('tdeeActivity').value) || 1.55;
@@ -1007,7 +1041,7 @@
       localStorage.setItem('pt_leads_v1', JSON.stringify(leads));
 
       const msg = [
-        'Hi ' + coachConfig.name + ' 教練！我想預約 1對1 體態評估與體驗課：',
+        'Hi ' + coachConfig.name + ' 教練！我想預約 1對1 體態評估與體驗：',
         '• 稱呼：' + name,
         '• 聯絡電話：' + phone,
         '• 首要目標：' + goal,
@@ -1037,14 +1071,14 @@
         avatar: document.getElementById('cfgAvatar').value.trim() || DEFAULT_CONFIG.avatar,
         bio: document.getElementById('cfgBio').value.trim() || DEFAULT_CONFIG.bio
       };
-      localStorage.setItem('pt_coach_config_v4', JSON.stringify(coachConfig));
+      localStorage.setItem('pt_coach_config_v7', JSON.stringify(coachConfig));
       applyConfigToUI();
       alert('已儲存本機預覽設定！');
     }
 
     function resetCoachConfig() {
       if (!isAdminMode) return;
-      localStorage.removeItem('pt_coach_config_v4');
+      localStorage.removeItem('pt_coach_config_v7');
       coachConfig = Object.assign({}, DEFAULT_CONFIG);
       applyConfigToUI();
       alert('已重設為程式碼內建的預設值。');

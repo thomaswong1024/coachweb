@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thomas Wong (@1024.thomas_) | 1-on-1 Personal Trainer · Physique Assessment & Trial</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #131318;
+      --card-soft: #1a1a22;
+      --line: rgba(163, 230, 53, 0.22);
+      --border: #27272f;
+      --lime: #a3e635;
+      --lime-hover: #bef264;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", sans-serif;
+      line-height: 1.6;
+      padding-bottom: 88px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    .pt-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: #17171e;
+      border: 1px solid #2e2e38;
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-link {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .lang-link.active {
+      background: rgba(163, 230, 53, 0.18);
+      color: var(--lime);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--lime);
+      color: #090a07;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--lime-hover);
+    }
+
+    .btn-admin {
+      background: #1d1d24;
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .hero-top {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .avatar-box {
+      width: 156px;
+      height: 156px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(163, 230, 53, 0.65);
+      box-shadow: 0 0 24px rgba(163, 230, 53, 0.22);
+      background: #18181d;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: #d4d4d8;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .btn-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-soft);
+      color: #ffffff;
+      border: 1px solid #383844;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--lime);
+    }
+
+    .stat-num.white {
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0 6px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0e0e12;
+      color: #ffffff;
+      border: 1px solid #32323e;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--lime);
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-calc {
+      background: #1e1e26;
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, 0.45);
+    }
+
+    .btn-calc:hover {
+      background: #272732;
+    }
+
+    .result-box {
+      margin-top: 16px;
+      background: #0f0f14;
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-cal {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--lime);
+    }
+
+    .macros {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .macro-item {
+      background: #17171f;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .macro-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .btn-soft-lime {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      background: rgba(163, 230, 53, 0.15);
+      color: var(--lime);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #23232c;
+      color: var(--muted);
+    }
+
+    .step-pill.active {
+      background: var(--lime);
+      color: #090a07;
+    }
+
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .goal-option {
+      cursor: pointer;
+    }
+
+    .goal-option input {
+      display: none;
+    }
+
+    .goal-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: #0e0e12;
+      border: 1px solid #32323e;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      color: #e4e4e7;
+    }
+
+    .goal-option input:checked + .goal-card {
+      border-color: var(--lime);
+      background: rgba(163, 230, 53, 0.12);
+      color: var(--lime);
+    }
+
+    .step2-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-back {
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #22222b;
+      color: #d4d4d8;
+      border: 1px solid #383844;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(13, 13, 17, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sticky-inner a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .sticky-bar {
+        display: none;
+      }
+      body {
+        padding-bottom: 40px;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.82);
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-box {
+      max-width: 680px;
+      margin: 24px auto;
+      background: #14141a;
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notice {
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.3);
+      color: #d9f99d;
+      font-size: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lead-item {
+      background: #0c0c10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>THOMAS WONG</span>
+        <span class="pt-badge">PT</span>
+      </div>
+      <div id="headerActions" class="nav-actions">
+        <div class="lang-switch" aria-label="Language Switcher">
+          <a href="index.html" class="lang-link">中文版</a>
+          <a href="en.html" class="lang-link active">英文版</a>
+        </div>
+        <a href="#booking" class="btn-primary">Book Assessment</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Coach Profile -->
+    <section class="card">
+      <div class="hero-top">
+        <div class="avatar-box">
+          <img
+            id="coachAvatar"
+            src="coach.jpg"
+            alt="Thomas Wong Personal Trainer"
+            onerror="handleAvatarError(this)"
+          />
+        </div>
+        <div>
+          <span class="tag">Natural Physique Athlete · Evidence-Based Strength Coach</span>
+          <h1 id="coachNameDisplay">Thomas Wong</h1>
+          <p id="coachBioDisplay" class="bio">
+            Focused on natural muscle building, fat loss, biomechanics optimization, and individualized periodized programming. No crash dieting or aimless workouts—just data, precision execution, and sustainable results.
+          </p>
+          <div class="btn-row">
+            <a id="heroWhatsappBtn" href="https://wa.me/85251631371" target="_blank" rel="noopener" class="btn-primary">
+              Chat on WhatsApp
+            </a>
+            <a id="heroIgBtn" href="https://instagram.com/1024.thomas_" target="_blank" rel="noopener" class="btn-secondary">
+              <span id="igHandleText">@1024.thomas_</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div>
+          <div class="stat-num">1-on-1</div>
+          <div class="stat-label">Tailored Training & Nutrition</div>
+        </div>
+        <div>
+          <div class="stat-num white">Biomechanics</div>
+          <div class="stat-label">Mobility & Force Alignment</div>
+        </div>
+        <div>
+          <div class="stat-num">Recomp</div>
+          <div class="stat-label">Muscle Gain / Smart Fat Loss</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 1-on-1 Physique Assessment & Trial Booking directly below Profile -->
+    <section id="booking" class="card">
+      <div class="eyebrow">1-ON-1 COACHING APPLICATION</div>
+      <h2>1-on-1 Physique Assessment & Trial</h2>
+      <p class="desc">Share your training background below and send your inquiry directly via WhatsApp to schedule a session.</p>
+
+      <div class="steps">
+        <span id="stepBadge1" class="step-pill active">Step 1: Training Goal</span>
+        <span style="color:#52525b;">→</span>
+        <span id="stepBadge2" class="step-pill">Step 2: Contact & Send</span>
+      </div>
+
+      <div id="bookingStep1">
+        <label>What is your primary goal?</label>
+        <div class="goal-grid">
+          <label class="goal-option">
+            <input type="radio" name="leadGoal" value="Fat Loss / Body Fat Reduction" checked />
+            <div class="goal-card">Fat Loss / Lean Physique</div>
+          </label>
+          <label class="goal-option">
+            <input type="radio" name="leadGoal" value="Muscle Gain / Physique Proportion" />
+            <div class="goal-card">Muscle Gain / Proportions</div>
+          </label>
+          <label class="goal-option">
+            <input type="radio" name="leadGoal" value="Posture / Mobility & Pain Relief" />
+            <div class="goal-card">Posture / Mobility Fix</div>
+          </label>
+          <label class="goal-option">
+            <input type="radio" name="leadGoal" value="Strength / Contest Prep & Advanced" />
+            <div class="goal-card">Strength / Advanced Prep</div>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="leadExp">Current Training Experience</label>
+            <select id="leadExp">
+              <option value="Complete beginner (no gym/equipment experience)">Complete beginner (no gym experience)</option>
+              <option value="Beginner (training solo under 1 year)">Beginner (under 1 year on your own)</option>
+              <option value="Experienced (1+ year, looking to break plateaus)">Experienced (1+ year, breaking plateaus)</option>
+            </select>
+          </div>
+          <div>
+            <label for="leadLocation">Preferred Area / Time Slot</label>
+            <input id="leadLocation" type="text" placeholder="e.g., Yau Tong / Kwun Tong / Weekday evenings" />
+          </div>
+        </div>
+
+        <button type="button" onclick="goToBookingStep(2)" class="btn-block btn-primary">
+          Next: Enter Contact Details →
+        </button>
+      </div>
+
+      <div id="bookingStep2" class="hidden">
+        <div class="grid-2">
+          <div>
+            <label for="leadName">Your Name *</label>
+            <input id="leadName" type="text" placeholder="e.g., Alex / Sarah" />
+          </div>
+          <div>
+            <label for="leadPhone">WhatsApp Number *</label>
+            <input id="leadPhone" type="tel" placeholder="e.g., 9123 4567" />
+          </div>
+        </div>
+
+        <div>
+          <label for="leadNotes">Additional Notes / Injuries or TDEE Stats (Optional)</label>
+          <textarea id="leadNotes" rows="3" placeholder="Any shoulder/lower back history, or your TDEE result from below..."></textarea>
+        </div>
+
+        <div class="step2-actions">
+          <button type="button" onclick="goToBookingStep(1)" class="btn-back">← Back</button>
+          <button type="button" onclick="submitLeadAndOpenWhatsApp()" class="btn-block btn-primary" style="flex:1;">
+            Submit & Send via WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TDEE & Macro Calculator below Booking -->
+    <section id="tdee" class="card">
+      <div class="eyebrow">FREE FITNESS TOOL</div>
+      <h2>Daily Calories (TDEE) & Macro Calculator</h2>
+      <p class="desc">Enter your stats to estimate daily energy expenditure and suggested protein & macro targets.</p>
+
+      <div class="grid-4">
+        <div>
+          <label for="tdeeGender">Sex</label>
+          <select id="tdeeGender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label for="tdeeAge">Age</label>
+          <input id="tdeeAge" type="number" value="31" min="14" max="85" />
+        </div>
+        <div>
+          <label for="tdeeHeight">Height (cm)</label>
+          <input id="tdeeHeight" type="number" value="175" min="120" max="220" />
+        </div>
+        <div>
+          <label for="tdeeWeight">Weight (kg)</label>
+          <input id="tdeeWeight" type="number" value="72" min="30" max="200" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="tdeeActivity">Weekly Activity Level</label>
+          <select id="tdeeActivity">
+            <option value="1.2">Sedentary (desk job, minimal exercise)</option>
+            <option value="1.375">Lightly active (1–2 workouts/week)</option>
+            <option value="1.55" selected>Moderately active (3–5 training sessions/week)</option>
+            <option value="1.725">Very active (6–7 intense sessions/week)</option>
+          </select>
+        </div>
+        <div>
+          <label for="tdeeGoal">Current Physique Goal</label>
+          <select id="tdeeGoal">
+            <option value="cut">Fat Loss (-400 kcal deficit)</option>
+            <option value="maintain">Maintenance / Body Recomposition</option>
+            <option value="bulk">Lean Bulk (+300 kcal surplus)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" onclick="calculateTDEE()" class="btn-block btn-calc">
+        Calculate My Daily Calories & Macros
+      </button>
+
+      <div id="tdeeResultBox" class="result-box hidden">
+        <div class="result-head">
+          <div>
+            <div style="font-size:12px;color:#a1a1aa;">Recommended Daily Intake</div>
+            <div class="result-cal"><span id="resTargetCal">0</span> <span style="font-size:12px;color:#d4d4d8;font-weight:400;">kcal / day</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:#a1a1aa;">BMR / TDEE</div>
+            <div style="font-size:14px;font-weight:700;"><span id="resBmr">0</span> / <span id="resTdee">0</span> kcal</div>
+          </div>
+        </div>
+        <div class="macros">
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">Protein</div>
+            <div class="macro-val"><span id="resProtein">0</span> g</div>
+          </div>
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">Carbs</div>
+            <div class="macro-val"><span id="resCarbs">0</span> g</div>
+          </div>
+          <div class="macro-item">
+            <div style="font-size:12px;color:#a1a1aa;">Healthy Fats</div>
+            <div class="macro-val"><span id="resFat">0</span> g</div>
+          </div>
+        </div>
+        <button type="button" onclick="applyTdeeToBooking()" class="btn-soft-lime">
+          Attach Stats to Assessment Form Above ↑
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a id="stickyWhatsappBtn" href="https://wa.me/85251631371" target="_blank" rel="noopener" class="btn-primary">
+        WhatsApp
+      </a>
+      <a id="stickyIgBtn" href="https://instagram.com/1024.thomas_" target="_blank" rel="noopener" class="btn-secondary">
+        IG DM
+      </a>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">COACH ADMIN PANEL (?admin=1)</div>
+          <h3 style="font-size:18px;font-weight:800;">Coach Admin Panel</h3>
+        </div>
+        <button type="button" onclick="toggleAdminModal()" class="btn-back" style="padding:7px 12px;font-size:12px;">Close</button>
+      </div>
+
+      <div class="notice">
+        Upload your photo as <strong>coach.jpg</strong> in the root of your <strong>coachweb</strong> repository so all visitors see it.
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="cfgName">Coach Display Name</label>
+          <input id="cfgName" type="text" />
+        </div>
+        <div>
+          <label for="cfgWhatsapp">WhatsApp Number (with 852)</label>
+          <input id="cfgWhatsapp" type="text" />
+        </div>
+        <div>
+          <label for="cfgIg">Instagram Handle (without @)</label>
+          <input id="cfgIg" type="text" />
+        </div>
+        <div>
+          <label for="cfgAvatar">Avatar Filename or URL</label>
+          <input id="cfgAvatar" type="text" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label for="cfgBio">Bio</label>
+        <textarea id="cfgBio" rows="2"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:20px;">
+        <button type="button" onclick="saveCoachConfig()" class="btn-primary" style="border-radius:10px;">Save Local Preview</button>
+        <button type="button" onclick="resetCoachConfig()" class="btn-back" style="border-radius:10px;padding:9px 14px;font-size:12px;">Reset Default</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14px;">Local Form Submissions (<span id="leadCount">0</span>)</strong>
+          <button type="button" onclick="exportLeadsCSV()" class="btn-admin" style="border-radius:8px;">Export CSV</button>
+        </div>
+        <div id="leadsList" style="max-height:220px;overflow-y:auto;margin-top:8px;color:#a1a1aa;font-size:12px;">
+          No records yet
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      name: 'Thomas Wong',
+      whatsapp: '85251631371',
+      ig: '1024.thomas_',
+      avatar: 'coach.jpg',
+      bio: 'Focused on natural muscle building, fat loss, biomechanics optimization, and individualized periodized programming. No crash dieting or aimless workouts—just data, precision execution, and sustainable results.'
+    };
+
+    const FALLBACK_AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">' +
+      '<rect width="400" height="400" fill="#18181d"/>' +
+      '<circle cx="200" cy="148" r="62" fill="#27272f" stroke="#a3e635" stroke-width="4"/>' +
+      '<path d="M85 345 C85 262, 315 262, 315 345" fill="#27272f" stroke="#a3e635" stroke-width="4"/>' +
+      '<text x="200" y="382" text-anchor="middle" fill="#a3e635" font-family="sans-serif" font-size="20" font-weight="bold">THOMAS WONG · PT</text>' +
+      '</svg>'
+    );
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isAdminMode = urlParams.get('admin') === '1';
+
+    let coachConfig = Object.assign({}, DEFAULT_CONFIG);
+    let lastTdeeSummary = '';
+
+    function handleAvatarError(imgEl) {
+      if (imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = FALLBACK_AVATAR;
+    }
+
+    function initApp() {
+      if (isAdminMode) {
+        const actions = document.getElementById('headerActions');
+        const btn = document.createElement('button');
+        btn.id = 'adminToggleBtn';
+        btn.type = 'button';
+        btn.className = 'btn-admin';
+        btn.textContent = 'Admin';
+        btn.onclick = toggleAdminModal;
+        actions.appendChild(btn);
+
+        const saved = localStorage.getItem('pt_coach_config_en_v1');
+        if (saved) {
+          try {
+            coachConfig = Object.assign({}, DEFAULT_CONFIG, JSON.parse(saved));
+          } catch (e) {}
+        }
+      }
+      applyConfigToUI();
+    }
+
+    function applyConfigToUI() {
+      document.getElementById('coachNameDisplay').textContent = coachConfig.name;
+      document.getElementById('coachBioDisplay').textContent = coachConfig.bio;
+      document.getElementById('igHandleText').textContent = '@' + coachConfig.ig;
+
+      const avatarImg = document.getElementById('coachAvatar');
+      avatarImg.dataset.fallbackApplied = '0';
+      avatarImg.src = coachConfig.avatar || FALLBACK_AVATAR;
+
+      const waMsg = encodeURIComponent('Hi Coach ' + coachConfig.name + '! I would like to inquire about 1-on-1 personal training and physique assessment.');
+      const waUrl = 'https://wa.me/' + coachConfig.whatsapp + '?text=' + waMsg;
+      const igUrl = 'https://instagram.com/' + coachConfig.ig;
+
+      document.getElementById('heroWhatsappBtn').href = waUrl;
+      document.getElementById('stickyWhatsappBtn').href = waUrl;
+      document.getElementById('heroIgBtn').href = igUrl;
+      document.getElementById('stickyIgBtn').href = igUrl;
+
+      if (isAdminMode) {
+        document.getElementById('cfgName').value = coachConfig.name;
+        document.getElementById('cfgWhatsapp').value = coachConfig.whatsapp;
+        document.getElementById('cfgIg').value = coachConfig.ig;
+        document.getElementById('cfgAvatar').value = coachConfig.avatar;
+        document.getElementById('cfgBio').value = coachConfig.bio;
+      }
+    }
+
+    function calculateTDEE() {
+      const gender = document.getElementById('tdeeGender').value;
+      const age = parseFloat(document.getElementById('tdeeAge').value) || 31;
+      const height = parseFloat(document.getElementById('tdeeHeight').value) || 175;
+      const weight = parseFloat(document.getElementById('tdeeWeight').value) || 72;
+      const activity = parseFloat(document.getElementById('tdeeActivity').value) || 1.55;
+      const goal = document.getElementById('tdeeGoal').value;
+
+      let bmr = Math.round((10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161));
+      const tdee = Math.round(bmr * activity);
+
+      let targetCal = tdee;
+      let goalText = 'Maintenance';
+      if (goal === 'cut') {
+        targetCal = Math.max(1200, tdee - 400);
+        goalText = 'Fat Loss';
+      } else if (goal === 'bulk') {
+        targetCal = tdee + 300;
+        goalText = 'Lean Bulk';
+      }
+
+      const protein = Math.round(weight * 2.0);
+      const fat = Math.round((targetCal * 0.25) / 9);
+      const carbs = Math.max(50, Math.round((targetCal - (protein * 4) - (fat * 9)) / 4));
+
+      document.getElementById('resBmr').textContent = bmr;
+      document.getElementById('resTdee').textContent = tdee;
+      document.getElementById('resTargetCal').textContent = targetCal;
+      document.getElementById('resProtein').textContent = protein;
+      document.getElementById('resCarbs').textContent = carbs;
+      document.getElementById('resFat').textContent = fat;
+      document.getElementById('tdeeResultBox').classList.remove('hidden');
+
+      lastTdeeSummary = '[TDEE Result] Goal:' + goalText + ' | Target:' + targetCal + 'kcal (TDEE:' + tdee + ') | Protein:' + protein + 'g / Carbs:' + carbs + 'g / Fat:' + fat + 'g';
+    }
+
+    function applyTdeeToBooking() {
+      const notesEl = document.getElementById('leadNotes');
+      if (lastTdeeSummary && !notesEl.value.includes('[TDEE Result]')) {
+        notesEl.value = (notesEl.value ? notesEl.value + '
+' : '') + lastTdeeSummary;
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goToBookingStep(step) {
+      if (step === 2) {
+        document.getElementById('bookingStep1').classList.add('hidden');
+        document.getElementById('bookingStep2').classList.remove('hidden');
+        document.getElementById('stepBadge2').classList.add('active');
+        document.getElementById('stepBadge1').classList.remove('active');
+      } else {
+        document.getElementById('bookingStep2').classList.add('hidden');
+        document.getElementById('bookingStep1').classList.remove('hidden');
+        document.getElementById('stepBadge1').classList.add('active');
+        document.getElementById('stepBadge2').classList.remove('active');
+      }
+    }
+
+    function submitLeadAndOpenWhatsApp() {
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      if (!name || !phone) {
+        alert('Please enter your name and WhatsApp number so I can follow up.');
+        return;
+      }
+
+      const goal = (document.querySelector('input[name="leadGoal"]:checked') || {}).value || '';
+      const exp = document.getElementById('leadExp').value;
+      const location = document.getElementById('leadLocation').value.trim() || 'Not specified';
+      const notes = document.getElementById('leadNotes').value.trim() || 'None';
+
+      const leads = JSON.parse(localStorage.getItem('pt_leads_v1') || '[]');
+      leads.unshift({
+        time: new Date().toLocaleString('en-HK'),
+        name: name,
+        phone: phone,
+        goal: goal,
+        exp: exp,
+        location: location,
+        notes: notes
+      });
+      localStorage.setItem('pt_leads_v1', JSON.stringify(leads));
+
+      const msg = [
+        'Hi Coach ' + coachConfig.name + '! I would like to book a 1-on-1 Physique Assessment & Trial:',
+        '• Name: ' + name,
+        '• Phone: ' + phone,
+        '• Goal: ' + goal,
+        '• Experience: ' + exp,
+        '• Area/Time: ' + location,
+        '• Notes/Stats: ' + notes
+      ].join('\n');
+
+      window.open('https://wa.me/' + coachConfig.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function toggleAdminModal() {
+      if (!isAdminMode) return;
+      const modal = document.getElementById('adminModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderLeadsList();
+      }
+    }
+
+    function saveCoachConfig() {
+      if (!isAdminMode) return;
+      coachConfig = {
+        name: document.getElementById('cfgName').value.trim() || DEFAULT_CONFIG.name,
+        whatsapp: document.getElementById('cfgWhatsapp').value.trim() || DEFAULT_CONFIG.whatsapp,
+        ig: document.getElementById('cfgIg').value.trim().replace(/^@/, '') || DEFAULT_CONFIG.ig,
+        avatar: document.getElementById('cfgAvatar').value.trim() || DEFAULT_CONFIG.avatar,
+        bio: document.getElementById('cfgBio').value.trim() || DEFAULT_CONFIG.bio
+      };
+      localStorage.setItem('pt_coach_config_en_v1', JSON.stringify(coachConfig));
+      applyConfigToUI();
+      alert('Saved local preview settings!');
+    }
+
+    function resetCoachConfig() {
+      if (!isAdminMode) return;
+      localStorage.removeItem('pt_coach_config_en_v1');
+      coachConfig = Object.assign({}, DEFAULT_CONFIG);
+      applyConfigToUI();
+      alert('Reset to default configuration.');
+    }
+
+    function renderLeadsList() {
+      const leads = JSON.parse(localStorage.getItem('pt_leads_v1') || '[]');
+      document.getElementById('leadCount').textContent = leads.length;
+      const container = document.getElementById('leadsList');
+      if (leads.length === 0) {
+        container.innerHTML = 'No records yet';
+        return;
+      }
+      container.innerHTML = leads.map(function(l) {
+        return '<div class="lead-item">' +
+          '<div style="display:flex;justify-content:space-between;color:#a3e635;font-weight:700;">' +
+            '<span>' + l.name + ' (' + l.phone + ')</span>' +
+            '<span style="color:#71717a;font-weight:400;">' + l.time + '</span>' +
+          '</div>' +
+          '<div style="color:#e4e4e7;margin-top:4px;">Goal: ' + l.goal + ' ｜ Exp: ' + l.exp + '</div>' +
+          '<div style="color:#a1a1aa;margin-top:2px;">Area/Notes: ' + l.location + ' / ' + l.notes + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function exportLeadsCSV() {
+      const leads = JSON.parse(localStorage.getItem('pt_leads_v1') || '[]');
+      if (leads.length === 0) {
+        alert('No records to export.');
+        return;
+      }
+      const headers = ['Time', 'Name', 'Phone', 'Goal', 'Experience', 'Area/Time', 'Notes'];
+      const rows = leads.map(function(l) {
+        return [l.time, l.name, l.phone, l.goal, l.exp, l.location, l.notes]
+          .map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; })
+          .join(',');
+      });
+      const csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'coach_leads_en.csv';
+      a.click();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
