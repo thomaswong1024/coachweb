@@ -995,8 +995,7 @@
     function applyTdeeToBooking() {
       const notesEl = document.getElementById('leadNotes');
       if (lastTdeeSummary && !notesEl.value.includes('[TDEE Result]')) {
-        notesEl.value = (notesEl.value ? notesEl.value + '
-' : '') + lastTdeeSummary;
+        notesEl.value = (notesEl.value ? notesEl.value + '\n' : '') + lastTdeeSummary;
       }
       document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     }
